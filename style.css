@@ -1,0 +1,464 @@
+/* KNIGHT OF ASHGROVE: page styles */
+
+/* ---------- Colours and basics ---------- */
+:root {
+  color-scheme: dark;
+  --ink: #0d0b0a;
+  --bone: #ece2cd;
+  --dim: #b8ab93;
+  --blood: #a3202a;
+  --moss: #7f9a4a;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font: 500 17px/1.45 "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+#bossName {
+  font-family: "IM Fell English SC", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  min-height: 48px;
+  padding: 8px 26px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--blood);
+  color: #fff6e6;
+  font: 700 18px/1.2 "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #bb2a34;
+}
+
+button.alt {
+  background: #3a322a;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 3px;
+}
+
+/* ---------- The 3D view ---------- */
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: 0;
+  touch-action: none;
+}
+
+#shade,
+#hurt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#shade {
+  background: radial-gradient(ellipse at 50% 45%, #0000 52%, #000000a8 100%);
+}
+
+#hurt {
+  background: radial-gradient(ellipse at 50% 50%, #0000 45%, #8c0f14c0 110%);
+  opacity: 0;
+}
+
+/* ---------- Bars and messages during play ---------- */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#hud button {
+  pointer-events: auto;
+}
+
+#me {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left));
+  top: 20px;
+  width: min(300px, 44vw);
+}
+
+.bar {
+  height: 14px;
+  background: #0b0908c0;
+  border: 1px solid #ece2cd66;
+}
+
+.bar.thin {
+  height: 8px;
+  margin-top: 5px;
+  width: 80%;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--blood);
+}
+
+#st {
+  background: var(--moss);
+}
+
+#flasks {
+  display: flex;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+#flasks i {
+  width: 15px;
+  height: 21px;
+  border: 2px solid #ece2cdb0;
+  border-radius: 3px 3px 8px 8px;
+  background: linear-gradient(#0000 28%, var(--blood) 28%);
+}
+
+#boss {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: min(560px, 80vw);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#bossName {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 25px;
+  text-shadow: 0 1px 8px #000;
+}
+
+#tags b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 54px;
+  height: 6px;
+  margin-left: -27px;
+  background: #0b0908c0;
+}
+
+#tags i {
+  display: block;
+  height: 100%;
+  background: #d6c7a6;
+}
+
+#tools {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+#tools button {
+  min-height: 44px;
+  padding: 4px 14px;
+  background: #0b0908a0;
+  font-size: 15px;
+}
+
+#banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 24%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s;
+  text-shadow: 0 2px 18px #000, 0 0 4px #000;
+}
+
+#banner.on {
+  opacity: 1;
+}
+
+#banner p {
+  font-size: 19px;
+}
+
+#banner h2 {
+  font-size: clamp(40px, 8vw, 76px);
+}
+
+/* ---------- Touch controls ---------- */
+#touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  #touch {
+    display: block;
+  }
+
+  #boss {
+    bottom: auto;
+    top: 100px;
+  }
+}
+
+#stick {
+  position: absolute;
+  left: 22px;
+  bottom: 30px;
+  width: 128px;
+  height: 128px;
+  border: 2px solid #ece2cd55;
+  border-radius: 50%;
+  background: #0b090850;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#stick i {
+  position: absolute;
+  left: 38px;
+  top: 38px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ece2cd90;
+}
+
+#pads {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  width: 212px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#pads button {
+  min-height: 62px;
+  padding: 0;
+  border-radius: 50%;
+  background: #0b0908b0;
+  font-size: 15px;
+  touch-action: none;
+}
+
+#pads .main {
+  grid-column: span 2;
+  border-radius: 40px;
+  background: #a3202ad0;
+}
+
+/* ---------- Menu ---------- */
+#menu {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  background: linear-gradient(90deg, #0a0807ea 0%, #0a0807b8 32%, #0a080700 62%);
+}
+
+#card {
+  width: min(470px, 100%);
+  margin: auto 0;
+  padding: 20px clamp(20px, 5vw, 72px) 20px max(clamp(20px, 5vw, 72px), env(safe-area-inset-left));
+  box-sizing: content-box;
+  display: grid;
+  gap: clamp(9px, 2vh, 18px);
+  justify-items: start;
+}
+
+h1 {
+  font-size: clamp(42px, min(7vw, 8.5vh), 76px);
+}
+
+#mText {
+  max-width: 36ch;
+  font-size: 19px;
+}
+
+#chapters {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 380px;
+}
+
+#chapters button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 16px;
+  background: #241e19c0;
+  text-align: left;
+}
+
+#chapters button span {
+  color: var(--dim);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+#chapters button[aria-pressed="true"] {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+#chapters button[aria-pressed="true"] span {
+  color: #5a4d3b;
+}
+
+fieldset {
+  display: flex;
+  background: #241e19c0;
+  border-radius: 3px;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+fieldset label {
+  position: relative;
+}
+
+fieldset input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+fieldset span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 700;
+}
+
+fieldset input:checked + span {
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 3px;
+}
+
+fieldset input:focus-visible + span {
+  outline: 3px solid var(--bone);
+}
+
+#row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#keys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 14px;
+  width: 100%;
+  font-size: 15px;
+}
+
+#keys div {
+  display: flex;
+  gap: 8px;
+}
+
+#keys dt {
+  font-weight: 700;
+}
+
+#keys dd {
+  color: var(--dim);
+  line-height: 1.25;
+}
+
+#tip {
+  max-width: 44ch;
+  color: var(--dim);
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  #menu {
+    background: linear-gradient(#0a080720 0%, #0a0807d0 38%, #0a0807f0 70%);
+  }
+
+  #card {
+    margin: auto 0 0;
+    gap: 14px;
+    width: auto;
+    flex: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  #keys {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

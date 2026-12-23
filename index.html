@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knight of Ashgrove</title>
+<meta name="claude:search" content="A 3D medieval action game played in the browser. The player is a knight in steel armour who fights rival knights, witches and dragons with sword and shield across a castle, a haunted forest and a volcanic pass. Realistic lighting, fog, fire and weather, keyboard, mouse or touch controls, three difficulty levels. Also: sword fighting game, hack and slash, boss battle game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Knight of Ashgrove game screen"></canvas>
+<div id="shade"></div>
+<div id="hurt"></div>
+
+<div id="hud" hidden>
+  <div id="me">
+    <div class="bar"><i id="hp"></i></div>
+    <div class="bar thin"><i id="st"></i></div>
+    <p id="flasks" aria-label="Healing flasks"></p>
+  </div>
+  <div id="boss" hidden><span id="bossName"></span><div class="bar"><i id="bossHp"></i></div></div>
+  <div id="tags"></div>
+  <div id="tools"><button id="bPause">Pause</button><button id="bSound" aria-pressed="true">Sound on</button></div>
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <div id="pads">
+      <button data-k="KeyJ" class="main">Strike</button><button data-k="KeyK">Heavy</button>
+      <button data-k="KeyL">Block</button><button data-k="Space">Roll</button><button data-k="KeyH">Heal</button>
+    </div>
+  </div>
+</div>
+<div id="banner" aria-live="polite"><p id="bSmall"></p><h2 id="bBig"></h2></div>
+
+<div id="menu">
+  <div id="card">
+    <h1 id="mTitle">Knight of Ashgrove</h1>
+    <p id="mText">Rival knights hold the castle. Witches have the wood. Something older sleeps in the pass.</p>
+    <div id="chapters" role="group" aria-label="Choose a chapter"></div>
+    <fieldset id="mDiff"><legend>Difficulty</legend>
+      <label><input type="radio" name="d" id="d-squire" value="squire"><span>Squire</span></label>
+      <label><input type="radio" name="d" id="d-knight" value="knight" checked><span>Knight</span></label>
+      <label><input type="radio" name="d" id="d-legend" value="legend"><span>Legend</span></label>
+    </fieldset>
+    <div id="row"><button id="mGo" disabled>Forging armour</button><button id="mAlt" class="alt" hidden>Main menu</button></div>
+    <dl id="keys">
+      <div><dt>Move</dt><dd>WASD or arrows</dd></div>
+      <div><dt>Strike</dt><dd>J or left click</dd></div>
+      <div><dt>Heavy blow</dt><dd>K</dd></div>
+      <div><dt>Block</dt><dd>L, Shift or right click</dd></div>
+      <div><dt>Roll</dt><dd>Space</dd></div>
+      <div><dt>Heal</dt><dd>H</dd></div>
+      <div><dt>Pause</dt><dd>P or Esc</dd></div>
+      <div><dt>Sound</dt><dd>M</dd></div>
+    </dl>
+    <p id="tip">Raise your shield just before a blow lands to stagger a knight, or to send a witch's spell back at her.</p>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
